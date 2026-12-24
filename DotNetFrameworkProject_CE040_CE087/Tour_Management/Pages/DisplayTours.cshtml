@@ -1,0 +1,46 @@
+@page
+@model Tour_Management.Pages.DisplayToursModel
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <style type="text/css">
+        ListView1 li {
+            display: grid;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1">
+        &nbsp;&nbsp;&nbsp;
+        <table cellspacing="0" cellpadding="4" rules="cols" border="1" id="GridView1" style="color:Black;background-color:White;border-color:#DEDFDE;border-width:1px;border-style:None;width:875px;border-collapse:collapse;margin-right: 130px; margin-top: 21px; margin-left: 13px;">
+            <tr style="color:White;background-color:#6B696B;font-weight:bold;">
+                <th scope="col">TOUR_NAME</th>
+                <th scope="col">DAYS</th>
+                <th scope="col">LOCATIONS</th>
+                <th scope="col">TOUR_ID</th>
+                <th scope="col">pic</th>
+                <th scope="col">&nbsp;</th>
+            </tr>
+            @for (var i = 0; i < Model.Tours.Count; i++)
+            {
+                var tour = Model.Tours[i];
+                <tr style="background-color:@(i % 2 == 0 ? "#F7F7DE" : "White");text-align:center;">
+                    <td>@tour.TourName</td>
+                    <td>@tour.Days</td>
+                    <td>@tour.Locations</td>
+                    <td>@tour.TourId</td>
+                    <td>
+                        <img src="Tour_pics/@tour.Pic" style="width:200px;height:200px" />
+                    </td>
+                    <td>
+                        <a id="HyperLink1" href="Order.aspx">Book Now</a>
+                    </td>
+                </tr>
+            }
+        </table>
+        &nbsp;
+    </form>
+</body>
+</html>

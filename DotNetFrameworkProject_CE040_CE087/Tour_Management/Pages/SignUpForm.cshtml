@@ -1,0 +1,88 @@
+@page
+@model Tour_Management.Pages.SignUpFormModel
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <style>
+          .container {
+            text-align: center;
+            background-color: black;
+            width: 100%;
+            font-size: 30px;
+            color: white;
+            padding-bottom:150px;
+            opacity:0.8;
+
+          }
+
+    </style>
+</head>
+<body>
+   <br/>
+     <br/>
+
+    <form method="post">
+     <div class="container">
+        <div class="page-header">
+                <h1>User Registration Form </h1>
+        </div>
+        <div class="form-horizontal">   
+        <div class="form-group"> 
+             <div class="control-label col-sm-4"><span id="Label1">Email</span></div>
+             <div class="col-sm-6"><input type="email" id="email" name="email" value="@Model.email" required="required" style="color:Black;" class="form-control" /></div>
+        </div>
+        <div class="form-group">
+             <div class="control-label col-sm-4"><span id="Label2">First Name</span></div>
+             <div class="col-sm-6"><input type="text" id="fname" name="fname" value="@Model.fname" required="required" style="color:Black;" class="form-control" /></div>
+        </div>
+        <div class="form-group">
+             <div class="control-label col-sm-4"><span id="Label3">Last Name</span></div>
+             <div class="col-sm-6"><input type="text" id="lname" name="lname" value="@Model.lname" required="required" style="color:Black;" class="form-control" /></div>
+            </div>
+        <div class="form-group">
+             <div class="control-label col-sm-4"><span id="Label4">Gender</span></div>
+              <div class="col-sm-6">  
+                    <select id="gender" name="gender" style="width:361px;color:Black;" class="form-control">
+                        <option value="Male" selected="@(Model.gender != "Female")">Male</option>
+                        <option value="Female" selected="@(Model.gender == "Female")">Female</option>
+                    </select>
+              </div>
+            </div>    
+        <div class="form-group">
+                <div class="control-label col-sm-4"><span id="Label5">Enter Password</span></div>
+                 <div class="col-sm-6"><input type="password" id="password1" name="password1" required="required" style="color:Black;" class="form-control" /></div>    
+                 </div>    
+        <div class="form-group">
+                    <div class="control-label col-sm-4"><span id="Label6">Re-enter Password</span></div>
+                    <div class="col-sm-6"><input type="password" id="password2" name="password2" required="required" style="color:Black;" class="form-control" /></div>
+                    <br />   
+              </div>
+               
+        <div class="form-group">            
+                    <div class="control-label col-sm-4"><span id="Label7">Date of birth(dd-mm-yyyy)</span></div>
+                    <div class="col-sm-6"><input type="date" id="dob" name="dob" value="@Model.dob" required="required" style="width:365px;color:Black;" class="form-control" /></div>
+                </div>    
+        <div class="form-group">               
+                    <div class="control-label col-sm-4"><span id="Label9">Street</span></div>
+                    <div class="col-sm-6"><input type="text" id="street" name="street" value="@Model.street" required="required" style="color:Black;" class="form-control" /></div>
+                </div>    
+        <div class="form-group">
+                    <div class="control-label col-sm-4"><span id="Label10">City</span></div>
+                    <div class="col-sm-6"><input type="text" id="city" name="city" value="@Model.city" required="required" style="color:Black;" class="form-control" /></div>
+                </div>    
+        <div class="form-group">        
+                    <div class="control-label col-sm-4"><span id="Label11">State</span></div>
+                    <div class="col-sm-6"><input type="text" id="state" name="state" value="@Model.state" required="required" style="color:Black;" class="form-control" /></div>
+                </div>        
+        <div class="form-group">           
+                    <div class="control-label col-sm-2"><input type="submit" id="Register" value="Register" style="color:Black;background-color:#cc6600;" class="form-control" /></div>
+                    <div class="control-label col-sm-2"><input type="reset" id="Reset" value="Reset" style="color:Black;background-color:#cc6600;" class="form-control" /></div>
+                </div>   
+            </div>     
+     </div>
+        </form>
+        
+</body>
+</html>

@@ -1,0 +1,31 @@
+@page
+@model Tour_Management.Pages.AdminLogin2Model
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <style>
+         .container {
+            text-align: center;
+            background-color: black;
+            width: 100%;
+            font-size: 30px;
+            color: white;
+            padding-bottom: 150px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <form id="form1" method="post">
+        <div class="container">
+      <h1>Admin Login</h1>
+        <span id="name1">Email</span><br />
+        <input type="text" id="name" name="name" value="@Model.name" /><br />
+        <span id="password1">password</span><br />
+        <input type="password" id="password" name="password" /><br />
+        <input type="submit" id="Button1" value="login" />
+     </div> </form>
+</body>
+</html>

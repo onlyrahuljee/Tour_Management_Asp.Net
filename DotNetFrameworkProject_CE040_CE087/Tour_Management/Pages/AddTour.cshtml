@@ -1,0 +1,115 @@
+@page
+@model Tour_Management.Pages.AddTourModel
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+      <style type="text/css">
+            .page-header {
+                text-align:center;
+
+            }
+            .form-horizontal {
+                font-size: 30px;
+                text-align:center;
+            }
+            .row .form-horizontal {
+                border-right: 1px double;
+            }  
+            .container {
+            text-align: center;
+            background-color: black;
+            width: 100%;
+            font-size: 30px;
+            color: white;
+            padding-bottom: 150px;
+            opacity: 0.8;
+        }
+        </style>
+</head>
+<body>
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <span>@Model.Message</span>
+}
+    <form id="form1" method="post" enctype="multipart/form-data">
+       <div class="page-header" >
+        <h1>Add New Tour</h1>    
+    </div>
+        <div class="container">
+    <div class="row">
+    <div class="form-horizontal col-md-7">  
+         
+        <div class="form-group">
+            <div class="control-label col-sm-3">
+                <span id="l1">Name of Tour</span>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" id="tour_name" name="tour_name" value="@Model.tour_name" required="required" style="color:Black;" class="form-control" />
+            </div>    
+        </div>
+
+        <div class="form-group">
+            <div class="control-label col-sm-3">
+                <span id="Label1">Place</span>
+            </div>
+            <div class="col-sm-6">
+                
+                <input type="text" id="place" name="place" value="@Model.place" required="required" style="color:Black;" class="form-control" />
+            </div>   
+        </div>
+        <div class="form-group">
+            <div class="control-label col-sm-3">
+                <span id="Label2">Days</span>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" id="days" name="days" value="@Model.days" required="required" style="color:Black;" class="form-control" />
+            </div>             
+        </div>    
+        <div class="form-group">
+            <div class="control-label col-sm-3">
+                <span id="Label3">Locations</span>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" id="locations" name="locations" value="@Model.locations" required="required" style="color:Black;" class="form-control" />
+            </div>   
+        </div>
+         <div class="col-md-5">   
+        <p style="text-align:center; font-size:30px"; > Image for Tour</p>
+        <input type="file" id="FileUpload1" name="FileUpload1" style="background-image: url('/pics/add.png');" />
+         
+    </div> 
+        <div class="form-group">
+            <div class="control-label col-sm-3">
+                <span id="Label4">Price</span>
+            </div>
+            <div class="col-sm-6">
+                <input type="text" id="price" name="price" value="@Model.price" required="required" style="color:Black;" class="form-control" />
+            </div>   
+        </div>
+        <div class="form-group">
+            <div class="control-label col-sm-3">
+                <span id="Label5">Tour Info</span>
+            </div>
+            <div class="col-sm-6">
+                <textarea id="tour_info" name="tour_info" rows="2" cols="20" required="required" style="color:Black;" class="form-control">@Model.tour_info</textarea>
+            </div>   
+        </div>
+        @if (Model.TourInfoTooLong)
+        {
+            <span id="RegularExpressionValidator1" style="color:Red;">Characters less than 250</span>
+        }
+        <div class="form-group">           
+                    <div class="control-label col-sm-3"><input type="submit" id="Register" value="Register" style="color:Black;background-color:#cc6600;" /></div>
+                    <div class="control-label col-sm-3"><input type="reset" id="Reset" value="Reset" style="color:Black;background-color:#cc6600;" /></div>
+        </div>
+    </div>
+   
+        </div>
+    </div>
+
+
+    </form>
+</body>
+</html>

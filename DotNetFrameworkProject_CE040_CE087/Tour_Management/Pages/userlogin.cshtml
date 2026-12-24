@@ -1,0 +1,71 @@
+@page
+@model Tour_Management.Pages.userloginModel
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+
+    <style type="text/css">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            text-align: center;
+            background-color: black;
+            width: 100%;
+            font-size: 30px;
+            color: white;
+            padding-bottom: 150px;
+            opacity: 0.8;
+        }
+    </style>
+    <link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Rubik:400,700'>
+</head>
+<body>
+@if (!string.IsNullOrEmpty(Model.Message))
+{
+    <span>@Model.Message</span>
+}
+
+    <br />
+    <br />
+
+    <div class="login-form">
+        <div class="container">
+            <div class="page-header">
+                <h1>User Login</h1>
+            </div>
+            <form id="form1" method="post">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <div class="control-label col-sm-4">
+                            <span id="Label1">Email</span></div>
+                        <div class="col-sm-6">
+                            <input type="email" id="txtEmail" name="txtEmail" value="@Model.txtEmail" required="required" style="color:Black;" class="form-control" /></div>
+                    </div>
+                    <div class="form-group">
+                        <div class="control-label col-sm-4">
+                            <span id="Label2">Password</span></div>
+                        <div class="col-sm-6">
+                            <input type="password" id="txtPassword" name="txtPassword" required="required" style="color:Black;" class="form-control" />
+
+                        </div>
+
+                           <div class="control-label col-sm-2"><input type="submit" id="Register" value="Login" style="color:Black;background-color:#cc6600;height:35px;width:92px;" class="form-control" /></div>
+                            <div class="control-label col-sm-2"><input type="submit" id="Button1" value="Sign Up" asp-page-handler="Register" formnovalidate="formnovalidate" style="color:Black;background-color:#cc6600;height:38px;width:137px;" class="form-control" /></div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <p>
+        &nbsp;</p>
+
+</body>
+
+</html>

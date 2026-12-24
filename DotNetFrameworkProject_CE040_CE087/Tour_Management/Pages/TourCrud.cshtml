@@ -1,0 +1,67 @@
+@page
+@model Tour_Management.Pages.TourCrudModel
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <form id="form1" method="post">
+        <div>
+        </div>
+        <table cellspacing="0" cellpadding="4" rules="cols" border="1" id="GridView1" style="color:Black;background-color:White;border-color:#DEDFDE;border-width:1px;border-style:None;border-collapse:collapse;">
+            <tr style="color:White;background-color:#6B696B;font-weight:bold;">
+                <th scope="col">&nbsp;</th>
+                <th scope="col">TOUR_ID</th>
+                <th scope="col">TOUR_NAME</th>
+                <th scope="col">PLACE</th>
+                <th scope="col">DAYS</th>
+                <th scope="col">PRICE</th>
+                <th scope="col">LOCATIONS</th>
+                <th scope="col">TOUR_INFO</th>
+                <th scope="col">pic</th>
+            </tr>
+            @for (var i = 0; i < Model.Tours.Count; i++)
+            {
+                var tour = Model.Tours[i];
+                var editing = Model.EditId == tour.TourId;
+                <tr style="background-color:@(i % 2 == 0 ? "#F7F7DE" : "White");text-align:center;">
+                    @if (editing)
+                    {
+                        <td>
+                            <input type="hidden" name="TOUR_ID" value="@tour.TourId" />
+                            <button type="submit" asp-page-handler="Update" style="background:none;border:none;color:blue;text-decoration:underline;cursor:pointer;">Update</button>
+                            <a href="?">Cancel</a>
+                        </td>
+                        <td>@tour.TourId</td>
+                        <td><input type="text" name="TOUR_NAME" value="@tour.TourName" /></td>
+                        <td><input type="text" name="PLACE" value="@tour.Place" /></td>
+                        <td><input type="text" name="DAYS" value="@tour.Days" /></td>
+                        <td><input type="text" name="PRICE" value="@tour.Price" /></td>
+                        <td><input type="text" name="LOCATIONS" value="@tour.Locations" /></td>
+                        <td><input type="text" name="TOUR_INFO" value="@tour.TourInfo" /></td>
+                    }
+                    else
+                    {
+                        <td>
+                            <a href="?editId=@tour.TourId">Edit</a>
+                            <button type="submit" asp-page-handler="Delete" name="TOUR_ID" value="@tour.TourId" style="background:none;border:none;color:blue;text-decoration:underline;cursor:pointer;">Delete</button>
+                        </td>
+                        <td>@tour.TourId</td>
+                        <td>@tour.TourName</td>
+                        <td>@tour.Place</td>
+                        <td>@tour.Days</td>
+                        <td>@tour.Price</td>
+                        <td>@tour.Locations</td>
+                        <td>@tour.TourInfo</td>
+                    }
+                    <td>
+                        <img src="Tour_pics/@tour.Pic" style="width:150px;height:150px" />
+                    </td>
+                </tr>
+            }
+        </table>
+    </form>
+</body>
+</html>

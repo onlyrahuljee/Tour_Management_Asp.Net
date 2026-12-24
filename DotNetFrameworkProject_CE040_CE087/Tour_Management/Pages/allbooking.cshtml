@@ -1,0 +1,35 @@
+@page
+@model Tour_Management.Pages.allbookingModel
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <form id="form1">
+        <div>
+        </div>
+        <table cellspacing="0" cellpadding="4" rules="cols" border="1" id="GridView1" style="color:Black;background-color:White;border-color:#DEDFDE;border-width:1px;border-style:None;border-collapse:collapse;">
+            <tr style="color:White;background-color:#6B696B;font-weight:bold;">
+                <th scope="col">TOUR_ID</th>
+                <th scope="col">TOUR_NAME</th>
+                <th scope="col">PLACE</th>
+                <th scope="col">Email</th>
+                <th scope="col">FirstName</th>
+            </tr>
+            @for (var i = 0; i < Model.Bookings.Count; i++)
+            {
+                var booking = Model.Bookings[i];
+                <tr style="background-color:@(i % 2 == 0 ? "#F7F7DE" : "White");text-align:center;">
+                    <td>@booking.TourId</td>
+                    <td>@booking.TourName</td>
+                    <td>@booking.Place</td>
+                    <td>@booking.Email</td>
+                    <td>@booking.FirstName</td>
+                </tr>
+            }
+        </table>
+    </form>
+</body>
+</html>

@@ -1,0 +1,32 @@
+@page
+@model Tour_Management.Pages.mybookingModel
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+    <h1>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; YOUR CURRENT BOOKING</h1>
+    <form id="form1" method="post">
+    <table cellspacing="0" cellpadding="4" rules="cols" border="1" id="GridView1" style="color:Black;background-color:White;border-color:#DEDFDE;border-width:1px;border-style:None;height:224px;width:546px;border-collapse:collapse;margin-top: 96px">
+        <tr style="color:White;background-color:#6B696B;font-weight:bold;">
+            <th scope="col">&nbsp;</th>
+            <th scope="col">TOUR_NAME</th>
+            <th scope="col">ID</th>
+        </tr>
+        @for (var i = 0; i < Model.Bookings.Count; i++)
+        {
+            var booking = Model.Bookings[i];
+            <tr style="background-color:@(i % 2 == 0 ? "#F7F7DE" : "White");text-align:center;">
+                <td><button type="submit" asp-page-handler="Delete" name="TOUR_ID" value="@booking.TourId" style="background:none;border:none;color:blue;text-decoration:underline;cursor:pointer;">Delete</button></td>
+                <td>@booking.TourName</td>
+                <td>@booking.TourId</td>
+            </tr>
+        }
+    </table>
+        <br />
+        <br />
+    </form>
+</body>
+</html>
